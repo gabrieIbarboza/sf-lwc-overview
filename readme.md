@@ -253,9 +253,12 @@ export default class MeuComponente extends LightningElement {
     @api recordId; // propriedade pública para receber o RecordId em Record Pages
 }
 ```
-#### @track
+#### @track (legado)
 Torna propriedades reativas (em objetos complexos).
-Hoje é muito menos usado, porque todos os valores primitivos já são reativos por padrão. Mas ele ainda é útil quando você precisa que o LWC identifique mudanças dentro de objetos ou arrays:
+Hoje quase não é usado, porque todos os valores primitivos já são reativos por padrão desde da Spring ’20. Na prática, a recomendação atual é:
+- Não usar `@track` em propriedades “normais” (strings, numbers, arrays, objetos simples).
+- Preferir sempre reatribuir o objeto/array (novo spread/clone) em vez de mutar diretamente elementos internos.
+- Deixar `@track` apenas para casos de legado ou edge cases em que você realmente não pode reatribuir a referência e precisa observar mudanças internas.
 
 ```javascript
 @track dados = {
